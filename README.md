@@ -4,7 +4,7 @@ A simple PC-based oscilloscope built from an FPGA and a Windows app.
 The FPGA reads an SPI ADC, sends the samples to the PC over a UART, and a C# WinForms app shows them as a live, triggered waveform. You can also log the data to CSV.
 
 <!-- TODO: add a screenshot of the app, e.g. docs/screenshot.png -->
-![PC Oscilloscope screenshot](docs/screenshot.png)
+![[PC Oscilloscope screenshot](docs/screenshot.png](https://github.com/HeliosArcProjects/FPGA_PC_Oscilloscope/blob/main/screenshot.png))
 
 ---
 
