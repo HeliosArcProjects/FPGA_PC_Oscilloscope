@@ -3,8 +3,17 @@
 A simple PC-based oscilloscope built from an FPGA and a Windows app.
 The FPGA reads an SPI ADC, sends the samples to the PC over a UART, and a C# WinForms app shows them as a live, triggered waveform. You can also log the data to CSV.
 
-<!-- TODO: add a screenshot of the app, e.g. docs/screenshot.png -->
-![(docs/screenshot.png](https://github.com/HeliosArcProjects/FPGA_PC_Oscilloscope/blob/main/screenshot.png)]
+![PC Oscilloscope app](screenshot.png)
+
+---
+
+## Learn to build it from scratch
+
+🎓 **Udemy course: [Build an FPGA Oscilloscope with VHDL and C#](https://www.udemy.com/course/build-an-fpga-oscilloscope-with-vhdl-and-c/)**
+
+Want to build this project yourself, step by step? The course walks you through the whole design: the SPI ADC interface and UART transmitter in VHDL, and the C# Windows application that displays the waveform.
+
+The VHDL in this repository is the same as in the course. The C# application here has been extended with standard oscilloscope controls: trigger modes (Auto, Normal, Single, Roll), timebase, volts/div and offset, live measurements and CSV logging. Use the course to learn how it all works, and this repository for the enhanced PC application.
 
 ---
 
@@ -90,10 +99,10 @@ PC-Oscilloscope/
 
 | Item            | Details |
 |-----------------|---------|
-| FPGA board      | FPGA Explorer board <!-- TODO: link to the board --> |
-| FPGA device     | <!-- TODO: FPGA part number --> |
-| ADC             | <!-- TODO: ADC part number --> 10-bit, SPI, 0–3.3 V input range |
-| PC link         | USB-UART bridge on the board <!-- TODO: chip, e.g. FT232 / CP2102 --> |
+| FPGA board      | [FPGA Explorer board](https://github.com/HeliosArcProjects/FPGA-Explorer-Development-Board-Hardware) |
+| FPGA device     | Intel Cyclone 10 LP 10CL010YE144C8G |
+| ADC             | TI ADS7039, 10-bit, SPI, 0–3.3 V input range |
+| PC link         | FTDI FT230X USB-UART bridge on the board |
 | Clock           | 25 MHz |
 | Reset           | SW2 (active low) |
 
@@ -101,15 +110,14 @@ PC-Oscilloscope/
 
 ### Pinout
 
-<!-- TODO: fill in from your constraints file -->
 | Signal      | Direction | FPGA pin | Description            |
 |-------------|-----------|----------|------------------------|
-| `clk_25MHz` | in        |          | 25 MHz oscillator      |
-| `rst_n`     | in        |          | Reset button (SW2)     |
-| `uart_tx`   | out       |          | To USB-UART RX         |
-| `SPI_SCLK`  | out       |          | ADC serial clock       |
-| `ADC_CSn`   | out       |          | ADC chip select        |
-| `ADC_SDO`   | in        |          | ADC serial data out    |
+| `clk_25MHz` | in        | 89       | 25 MHz oscillator      |
+| `rst_n`     | in        | 69       | Reset button (SW2)     |
+| `uart_tx`   | out       | 7        | To USB-UART RX         |
+| `SPI_SCLK`  | out       | 143      | ADC serial clock       |
+| `ADC_CSn`   | out       | 138      | ADC chip select        |
+| `ADC_SDO`   | in        | 141      | ADC serial data out    |
 
 ---
 
@@ -117,11 +125,10 @@ PC-Oscilloscope/
 
 ### 1. Build and program the FPGA
 
-<!-- TODO: name your toolchain, e.g. Lattice Radiant / Diamond, Gowin EDA, Vivado, Quartus -->
-1. Create a project in your FPGA toolchain for the board's device.
+1. Create a project in Intel Quartus Prime Lite for device **10CL010YE144C8G**.
 2. Add the three files from `fpga/src/` and set `Oscilloscope` as the top level.
 3. Add the pin constraints from `fpga/constraints/`.
-4. Synthesise, place and route, then program the board.
+4. Compile, then program the board with the USB-Blaster compatible programmer.
 
 A prebuilt bitstream is available on the [Releases](../../releases) page. <!-- TODO: remove this line if you don't publish one -->
 
@@ -212,7 +219,13 @@ Keep `sample_rate` below `baud / 10`, or the UART can't keep up. Then set the sa
 
 ---
 
-## License
+## Licence
 
-<!-- TODO: choose a license, e.g. MIT -->
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+Copyright © 2026 HeliosArc.
+
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+You are free to use, study and modify this code for personal, educational and
+non-commercial purposes.
+
+**Commercial use requires a licence.** If you'd like to use this code in a commercial
+product or project, please contact HeliosArc.
